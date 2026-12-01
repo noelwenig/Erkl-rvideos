@@ -32,6 +32,8 @@ Sprache mit dem Nutzer: Deutsch, einfach und ohne Fachjargon.
 ## Technik
 - Engine: `ev/engine.py` (Zeichnen, Untertitel, Rendern, `cli()`), Stimme: `ev/tts.py`.
 - ElevenLabs-Schlüssel wird von der Cloud-Umgebung „erkl-rvideos“ automatisch eingespeist (nie im Chat erfragen).
-  Kostenloses Paket: 10.000 Zeichen/Monat, nicht kommerziell.
+  Seit 01.12.2026 Paket „Starter“: ca. 30.000 Zeichen/Monat, kommerzielle Nutzung erlaubt.
+  Kontostand ohne Zeichenverbrauch prüfen: `curl -s -H "xi-api-key: x" https://api.elevenlabs.io/v1/user/subscription`
+  (HTTP 401 beim Rendern = meist Kontingent aufgebraucht).
 - Offline-Alternative: `--piper` (braucht `bash tools/get_voice.sh`).
 - Fakten sorgfältig prüfen, Unsicheres vorsichtig formulieren („Forscher vermuten …“).
