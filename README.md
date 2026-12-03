@@ -26,6 +26,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 14 | Warum gibt es keine Fallschirme in Passagierflugzeugen? | `output/14_fallschirm.mp4` | `videos/14_fallschirm.md` |
 | 15 | Warum ist der Ozean so wenig erforscht? | `output/15_ozean.mp4` | `videos/15_ozean.md` |
 | 16 | Was passiert, wenn ein Schwarzes Loch auf die Erde trifft? | `output/16_schwarzes_loch.mp4` | `videos/16_schwarzes_loch.md` |
+| 17 | Warum hat man die Titanic nie geborgen? | `output/17_titanic.mp4` | `videos/17_titanic.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
