@@ -24,6 +24,10 @@ Sprache mit dem Nutzer: Deutsch, einfach und ohne Fachjargon.
      Daher: ca. 30–40 s / ~600 Zeichen, erster Satz ≤ 3 s, kein Satz > ~5 s, neue Szene alle 3–5 s,
      Stimme schneller (`tts.TEMPO = 1.12` im Video-Skript), letztes Bild = erstes Bild (Loop).
      Optik/Stil bleibt gleich (gefällt dem Nutzer).
+   - **Spannendere Stimme (seit Folge 16, Nutzerwunsch):** gleiche Stimme Brian, aber ausdrucksstärker:
+     `tts.VOICE_SETTINGS = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}`.
+   - **Themenwahl:** Folge 10 (Dart) hatte doppelt so viele Aufrufe (≈1.000 statt ≈500). Alltagsdinge mit
+     sichtbarem Rätsel + klarer Antwort bevorzugt vorschlagen.
 4. Vorschau prüfen: `python3 videos/NN_thema.py --stills` (Bilder ansehen, Fehler beheben).
 5. Rendern: `python3 videos/NN_thema.py` → ElevenLabs-Stimme „Brian“, ganzer Text in einem Durchgang.
 6. `videos/NN_thema.md` (Sprechertext, Fakten/Quellen, TikTok-Beschreibung) anlegen, README-Tabelle ergänzen,

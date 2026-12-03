@@ -18,6 +18,9 @@ SPEED = float(os.environ.get("EV_SPEED", "0.92"))  # <1 = schneller
 # ElevenLabs: Aufnahme nachträglich beschleunigen (Tonhöhe bleibt), z. B. 1.12 = 12 % schneller.
 # Pro Video setzbar: `from ev import tts; tts.TEMPO = 1.12`
 TEMPO = float(os.environ.get("EV_TEMPO", "1.0"))
+# ElevenLabs: Stimm-Einstellungen pro Video, z. B. ausdrucksstärker:
+# `tts.VOICE_SETTINGS = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}`
+VOICE_SETTINGS = None
 CACHE = os.path.join(ROOT, "voices", "cache")
 
 _voice = None
@@ -114,13 +117,15 @@ def narrate(paragraphs):
             offsets.append(len(text))
             text += sent
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(f"narr|{EL_VOICE}|{EL_MODEL}|{text}".encode()).hexdigest()[:16]
+    vs = json.dumps(VOICE_SETTINGS, sort_keys=True) if VOICE_SETTINGS else ""
+    key = hashlib.sha1(f"narr|{EL_VOICE}|{EL_MODEL}|{text}{'|' + vs if vs else ''}".encode()).hexdigest()[:16]
     jpath = os.path.join(CACHE, key + ".json")
     if not os.path.exists(jpath):
         req = urllib.request.Request(
             f"https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}/with-timestamps"
             "?output_format=mp3_44100_128",
-            data=json.dumps({"text": text, "model_id": EL_MODEL, "language_code": "de"}).encode(),
+            data=json.dumps({"text": text, "model_id": EL_MODEL, "language_code": "de",
+                             **({"voice_settings": VOICE_SETTINGS} if VOICE_SETTINGS else {})}).encode(),
             headers={"Content-Type": "application/json",
                      "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")})
         with urllib.request.urlopen(req, timeout=300) as r:
