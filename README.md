@@ -28,6 +28,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 16 | Was passiert, wenn ein Schwarzes Loch auf die Erde trifft? | `output/16_schwarzes_loch.mp4` | `videos/16_schwarzes_loch.md` |
 | 17 | Warum hat man die Titanic nie geborgen? | `output/17_titanic.mp4` | `videos/17_titanic.md` |
 | 18 | Was wäre, wenn die Erde doppelt so groß wäre? | `output/18_doppelte_erde.mp4` | `videos/18_doppelte_erde.md` |
+| 19 | Warum ist ein Fußballtor genau 7,32 m breit? | `output/19_fussballtor.mp4` | `videos/19_fussballtor.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
