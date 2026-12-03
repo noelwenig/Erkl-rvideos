@@ -29,6 +29,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 17 | Warum hat man die Titanic nie geborgen? | `output/17_titanic.mp4` | `videos/17_titanic.md` |
 | 18 | Was wäre, wenn die Erde doppelt so groß wäre? | `output/18_doppelte_erde.mp4` | `videos/18_doppelte_erde.md` |
 | 19 | Warum ist ein Fußballtor genau 7,32 m breit? | `output/19_fussballtor.mp4` | `videos/19_fussballtor.md` |
+| 20 | Warum ist der Weihnachtsmann rot? | `output/20_weihnachtsmann.mp4` | `videos/20_weihnachtsmann.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
