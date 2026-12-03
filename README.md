@@ -24,6 +24,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 12 | Was wäre, wenn das Internet weltweit ausfällt? | `output/12_internet.mp4` | `videos/12_internet.md` |
 | 13 | Was wäre, wenn alle Menschen 200 Jahre alt werden? | `output/13_200jahre.mp4` | `videos/13_200jahre.md` |
 | 14 | Warum gibt es keine Fallschirme in Passagierflugzeugen? | `output/14_fallschirm.mp4` | `videos/14_fallschirm.md` |
+| 15 | Warum ist der Ozean so wenig erforscht? | `output/15_ozean.mp4` | `videos/15_ozean.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
