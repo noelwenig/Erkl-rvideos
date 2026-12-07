@@ -33,6 +33,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 21 | Warum hängen wir Kugeln an den Weihnachtsbaum? | `output/21_christbaumkugeln.mp4` | `videos/21_christbaumkugeln.md` |
 | 22 | Warum hat der Kuli-Deckel ein Loch? | `output/22_kuli.mp4` | `videos/22_kuli.md` |
 | 23 | Warum sind Flugzeugfenster rund? | `output/23_flugzeugfenster.mp4` | `videos/23_flugzeugfenster.md` |
+| 24 | *Du machst das falsch:* Du lüftest im Winter falsch | `output/24_lueften.mp4` | `videos/24_lueften.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`

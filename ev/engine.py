@@ -263,13 +263,15 @@ def _render(i):
 
 
 class Video:
-    def __init__(self, scenes, voice=True):
+    def __init__(self, scenes, voice=True, overlay=None, sfx=None):
         # scenes: [(dauer, fn) oder (dauer, fn, [(zeit_in_szene, sprechertext), ...]), ...]
         self.scenes = [(sc[0], sc[1], sc[2] if len(sc) > 2 else []) for sc in scenes]
         self.duration = sum(d for d, _, _ in self.scenes)
         self.n = int(round(self.duration * FPS))
         self.voice = voice
         self.timemap = None  # [(neue_zeit, original_zeit), ...] für externe Tonspur
+        self.overlay = overlay  # overlay(cv, t_audio_oder_None, t_original) – z. B. Wort-Untertitel
+        self.sfx = sfx or []    # [(zeit_original, name, lautstärke), ...]
 
     def fit_to_audio(self, starts, audio_end, tail=1.0):
         """Animationen an eine fremde Sprachaufnahme anpassen.
@@ -291,18 +293,48 @@ class Video:
             acc += d
         return out
 
-    def image(self, t):
+    def image(self, t, ta=None):
         acc = 0.0
         for k, (d, fn, _) in enumerate(self.scenes):
             if t < acc + d or k == len(self.scenes) - 1:
-                return fn(min(t - acc, d - 1e-6)).reduce(S).convert("RGB")
+                cv = fn(min(t - acc, d - 1e-6))
+                if self.overlay:
+                    self.overlay(cv, ta, t)
+                return cv.reduce(S).convert("RGB")
             acc += d
 
+    def orig_to_audio(self, t):
+        if not self.timemap:
+            return t
+        news, origs = zip(*self.timemap)
+        return float(np.interp(t, origs, news))
+
+    def mix_sfx(self, wav):
+        """Soundeffekte (self.sfx) in die Sprachspur mischen."""
+        import wave as _wave
+        from ev import tts
+        with _wave.open(wav) as w:
+            sr = w.getframerate()
+            data = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.int32)
+        for t0, name, gain in self.sfx:
+            clip = tts.sfx_samples(name).astype(np.int32)
+            a = int(self.orig_to_audio(t0) * sr)
+            if a >= len(data):
+                continue
+            seg = clip[:len(data) - a]
+            data[a:a + len(seg)] += (seg * gain).astype(np.int32)
+        with _wave.open(wav, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes(np.clip(data, -32768, 32767).astype(np.int16).tobytes())
+
     def frame_bytes(self, i):
-        t = i / FPS
+        ta = i / FPS
+        t = ta
         if self.timemap:
             t = float(np.interp(t, *zip(*self.timemap)))
-        return self.image(t).tobytes()
+        return self.image(t, ta).tobytes()
 
     def still(self, t, path):
         self.image(t).save(path)
@@ -433,5 +465,8 @@ def cli(video, file, cover_t=2.0):
         wav = os.path.join(out_dir, name + "_voice.wav")
         print("Sprachspur (ElevenLabs):")
         video.fit_to_voice(wav)
+        if video.sfx:
+            print("Soundeffekte:", len(video.sfx))
+            video.mix_sfx(wav)
         video.render(out, audio=wav)
     video.still(cover_t, os.path.join(out_dir, name + "_cover.png"))

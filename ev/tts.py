@@ -21,6 +21,8 @@ TEMPO = float(os.environ.get("EV_TEMPO", "1.0"))
 # ElevenLabs: Stimm-Einstellungen pro Video, z. B. ausdrucksstärker:
 # `tts.VOICE_SETTINGS = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}`
 VOICE_SETTINGS = None
+# Nach narrate(): Wort-Zeitstempel [(start_s, ende_s, wort), ...] (bereits auf TEMPO umgerechnet)
+LAST_WORDS = []
 CACHE = os.path.join(ROOT, "voices", "cache")
 
 _voice = None
@@ -146,6 +148,18 @@ def narrate(paragraphs):
         chars, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
     assert "".join(chars) == text, "Zeitstempel passen nicht zum Text"
     starts = [st[o] / TEMPO for o in offsets]
+    global LAST_WORDS
+    LAST_WORDS = []
+    i = 0
+    while i < len(text):
+        if text[i].isspace():
+            i += 1
+            continue
+        j = i
+        while j < len(text) and not text[j].isspace():
+            j += 1
+        LAST_WORDS.append((st[i] / TEMPO, en[j - 1] / TEMPO, text[i:j]))
+        i = j
     return data, 44100, starts, max(en) / TEMPO
 
 
@@ -174,3 +188,35 @@ def voice_track(cues, duration, out):
         w.setframerate(sr)
         w.writeframes(np.clip(track[:int(duration * sr)], -32768, 32767).astype(np.int16).tobytes())
     return report
+
+
+# ---------------------------------------------------------------- Soundeffekte (ElevenLabs)
+SFX_PROMPTS = {
+    "whoosh": ("quick soft whoosh transition sound effect", 0.6),
+    "pop": ("short cute bubble pop sound effect", 0.5),
+    "stamp": ("heavy rubber stamp slam hit, punchy, short", 0.6),
+    "ding": ("bright positive ding chime, short", 0.8),
+    "wrong": ("short buzzer wrong answer sound", 0.6),
+}
+
+
+def sfx_samples(name):
+    """Soundeffekt als int16-Samples (44,1 kHz mono); wird einmal erzeugt und gecacht."""
+    import json
+    import subprocess
+    import urllib.request
+    d = os.path.join(ROOT, "voices", "sfx")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, name + ".mp3")
+    if not os.path.exists(path):
+        prompt, dur = SFX_PROMPTS[name]
+        req = urllib.request.Request(
+            "https://api.elevenlabs.io/v1/sound-generation",
+            data=json.dumps({"text": prompt, "duration_seconds": dur, "prompt_influence": 0.6}).encode(),
+            headers={"Content-Type": "application/json",
+                     "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            open(path, "wb").write(r.read())
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", "44100",
+                          "-f", "s16le", "pipe:1"], capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, np.int16)

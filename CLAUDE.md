@@ -28,6 +28,13 @@ Sprache mit dem Nutzer: Deutsch, einfach und ohne Fachjargon.
      `tts.VOICE_SETTINGS = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}`.
    - **Themenwahl:** Folge 10 (Dart) hatte doppelt so viele Aufrufe (≈1.000 statt ≈500). Alltagsdinge mit
      sichtbarem Rätsel + klarer Antwort bevorzugt vorschlagen.
+3b. **Zweite Reihe „Du machst das falsch!“ (seit Folge 24, Hauptformat):** hilfreiche Alltagstipps
+   (Fehler → warum → wie besser), Vorbild `videos/24_lueften.py`:
+   - Wort-für-Wort-Untertitel: `VIDEO.overlay = word_captions(VIDEO)` aus `ev/shorts.py` (keine `caption()`-Aufrufe).
+   - Soundeffekte: `Video(SCENES, sfx=[(t_original, "whoosh"|"pop"|"stamp"|"ding"|"wrong", lautstärke), ...])`
+     (werden in `voices/sfx/` gecacht; Prompts in `ev/tts.py` → `SFX_PROMPTS`).
+   - Schnitte alle 2–4 s mit kurzem Zoom (`punch()`), Hook mit „FALSCH!“-Stempel, Ende „Speicher dir das! Und folge für mehr.“
+   - „Warum eigentlich?“-Videos weiterhin ab und zu (Nutzer mag sie).
 4. Vorschau prüfen: `python3 videos/NN_thema.py --stills` (Bilder ansehen, Fehler beheben).
 5. Rendern: `python3 videos/NN_thema.py` → ElevenLabs-Stimme „Brian“, ganzer Text in einem Durchgang.
 6. `videos/NN_thema.md` (Sprechertext, Fakten/Quellen, TikTok-Beschreibung) anlegen, README-Tabelle ergänzen,
