@@ -36,6 +36,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 24 | *Du machst das falsch:* Du lüftest im Winter falsch | `output/24_lueften.mp4` | `videos/24_lueften.md` |
 | 25 | *Du machst das falsch:* Du lädst dein Handy falsch | `output/25_handy_laden.mp4` | `videos/25_handy_laden.md` |
 | 26 | Wenn du in die Sterne schaust, blickst du in die Vergangenheit | `output/26_sternenlicht.mp4` | `videos/26_sternenlicht.md` |
+| 27 | *Du machst das falsch:* Du kühlst Getränke falsch | `output/27_getraenke_kuehlen.mp4` | `videos/27_getraenke_kuehlen.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
