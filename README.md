@@ -39,6 +39,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 27 | *Du machst das falsch:* Du kühlst Getränke falsch | `output/27_getraenke_kuehlen.mp4` | `videos/27_getraenke_kuehlen.md` |
 | 28 | Warum sind Gullydeckel rund? | `output/28_gullydeckel.mp4` | `videos/28_gullydeckel.md` |
 | 29 | Warum hat deine Jeans diese winzige Tasche? | `output/29_jeans.mp4` | `videos/29_jeans.md` |
+| 30 | Warum haben die Tasten F und J kleine Striche? | `output/30_tastatur.mp4` | `videos/30_tastatur.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
