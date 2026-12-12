@@ -42,6 +42,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 30 | Warum haben die Tasten F und J kleine Striche? | `output/30_tastatur.mp4` | `videos/30_tastatur.md` |
 | 31 | Du drehst die Heizung falsch auf! | `output/31_heizung.mp4` | `videos/31_heizung.md` |
 | 32 | Warum hat Alufolie eine glänzende und eine matte Seite? | `output/32_alufolie.mp4` | `videos/32_alufolie.md` |
+| 33 | Du kratzt dein Auto falsch frei! | `output/33_auto_freikratzen.mp4` | `videos/33_auto_freikratzen.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
