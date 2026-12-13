@@ -45,6 +45,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 33 | Du kratzt dein Auto falsch frei! | `output/33_auto_freikratzen.mp4` | `videos/33_auto_freikratzen.md` |
 | 34 | Eis ist durchsichtig – warum ist Schnee dann weiß? | `output/34_schnee_weiss.mp4` | `videos/34_schnee_weiss.md` |
 | 35 | Du lagerst dein Brot falsch! | `output/35_brot.mp4` | `videos/35_brot.md` |
+| 36 | Warum bekommst du im Winter an der Türklinke einen Schlag? | `output/36_stromschlag.mp4` | `videos/36_stromschlag.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
