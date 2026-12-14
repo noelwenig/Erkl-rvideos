@@ -35,6 +35,11 @@ Sprache mit dem Nutzer: Deutsch, einfach und ohne Fachjargon.
      (werden in `voices/sfx/` gecacht; Prompts in `ev/tts.py` → `SFX_PROMPTS`).
    - Schnitte alle 2–4 s mit kurzem Zoom (`punch()`), Hook mit „FALSCH!“-Stempel, Ende „Speicher dir das! Und folge für mehr.“
    - „Warum eigentlich?“-Videos weiterhin ab und zu (Nutzer mag sie).
+3c. **Dritte Reihe „Wer macht's richtig?“ (seit Folge 38, Idee des Nutzers):** Vorbild `videos/38_gewitter.py`.
+   Drei Figuren (Tim/Lea/Max, A/B/C) treffen je eine Entscheidung → „Was glaubst du? Schreib's in die Kommentare!
+   Drei, zwei, eins …“ (Countdown synchron per `countdown_overlay`) → Auflösung nacheinander mit FALSCH!/RICHTIG!-Stempel,
+   Folgen comic-haft (nie realistisch verletzt) → hilfreicher Tipp → Ende „Für wen hättest du dich entschieden?“.
+   Die Lösung soll selbst hilfreich sein (Sicherheit, Geld, Alltag).
 4. Vorschau prüfen: `python3 videos/NN_thema.py --stills` (Bilder ansehen, Fehler beheben).
 5. Rendern: `python3 videos/NN_thema.py` → ElevenLabs-Stimme „Brian“, ganzer Text in einem Durchgang.
 6. `videos/NN_thema.md` (Sprechertext, Fakten/Quellen, TikTok-Beschreibung) anlegen, README-Tabelle ergänzen,

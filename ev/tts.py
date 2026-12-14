@@ -197,6 +197,9 @@ SFX_PROMPTS = {
     "stamp": ("heavy rubber stamp slam hit, punchy, short", 0.6),
     "ding": ("bright positive ding chime, short", 0.8),
     "wrong": ("short buzzer wrong answer sound", 0.6),
+    "thunder": ("loud close thunder crack with rumble", 2.0),
+    "zap": ("electric zap crackle, cartoon electrocution, short", 0.8),
+    "tick": ("clock tick, single short tick", 0.5),
 }
 
 
