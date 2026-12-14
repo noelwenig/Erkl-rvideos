@@ -202,6 +202,7 @@ SFX_PROMPTS = {
     "tick": ("clock tick, single short tick", 0.5),
     "splash": ("phone dropping into a glass of water, splash, short", 1.0),
     "flame": ("big fire burst whoosh, flames igniting, fireball, short", 1.2),
+    "honk": ("short angry car horn honk, two quick beeps", 0.8),
 }
 
 

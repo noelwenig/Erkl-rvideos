@@ -51,6 +51,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 39 | Rote Ampel – wer spart am meisten Sprit? (Wer macht's richtig? #2) | `output/39_sprit.mp4` | `videos/39_sprit.md` |
 | 40 | Handy ins Wasser gefallen – wer rettet es richtig? (Wer macht's richtig? #3) | `output/40_handy_wasser.mp4` | `videos/40_handy_wasser.md` |
 | 41 | Fettbrand in der Pfanne – wer löscht richtig? (Wer macht's richtig? #4) | `output/41_fettbrand.mp4` | `videos/41_fettbrand.md` |
+| 42 | Stau, die Spur endet – wer kommt am schnellsten durch? (Wer macht's richtig? #5) | `output/42_stau.mp4` | `videos/42_stau.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
