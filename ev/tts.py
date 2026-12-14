@@ -201,6 +201,7 @@ SFX_PROMPTS = {
     "zap": ("electric zap crackle, cartoon electrocution, short", 0.8),
     "tick": ("clock tick, single short tick", 0.5),
     "splash": ("phone dropping into a glass of water, splash, short", 1.0),
+    "flame": ("big fire burst whoosh, flames igniting, fireball, short", 1.2),
 }
 
 
