@@ -49,6 +49,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 37 | Dein Weihnachtsbaum nadelt – das machst du falsch! | `output/37_weihnachtsbaum.mp4` | `videos/37_weihnachtsbaum.md` |
 | 38 | Gewitter! Wer ist sicher? (Wer macht's richtig? #1) | `output/38_gewitter.mp4` | `videos/38_gewitter.md` |
 | 39 | Rote Ampel – wer spart am meisten Sprit? (Wer macht's richtig? #2) | `output/39_sprit.mp4` | `videos/39_sprit.md` |
+| 40 | Handy ins Wasser gefallen – wer rettet es richtig? (Wer macht's richtig? #3) | `output/40_handy_wasser.mp4` | `videos/40_handy_wasser.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`

@@ -200,6 +200,7 @@ SFX_PROMPTS = {
     "thunder": ("loud close thunder crack with rumble", 2.0),
     "zap": ("electric zap crackle, cartoon electrocution, short", 0.8),
     "tick": ("clock tick, single short tick", 0.5),
+    "splash": ("phone dropping into a glass of water, splash, short", 1.0),
 }
 
 
