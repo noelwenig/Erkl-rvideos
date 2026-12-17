@@ -40,6 +40,11 @@ Sprache mit dem Nutzer: Deutsch, einfach und ohne Fachjargon.
    Drei, zwei, eins …“ (Countdown synchron per `countdown_overlay`) → Auflösung nacheinander mit FALSCH!/RICHTIG!-Stempel,
    Folgen comic-haft (nie realistisch verletzt) → hilfreicher Tipp → Ende „Für wen hättest du dich entschieden?“.
    Die Lösung soll selbst hilfreich sein (Sicherheit, Geld, Alltag).
+3d. **Quiz-Format „Was machst du?“ (seit Folge 44, Test wegen max. ~500 Aufrufen):** Vorbild `videos/44_auto_wasser.py`.
+   Du-Perspektive mit Gefahr ab Sekunde 1 („Dein Auto stürzt ins Wasser.“), sichtbare Uhr läuft die ganze Zeit runter,
+   A/B/C-Knöpfe wie Quizshow, Countdown, falsche Antworten rot durchgestrichen, richtige grün + kurze Schritte,
+   ca. 25–30 s / ~420 Zeichen, Ende „Speicher dir das – …“, letztes Bild = erstes Bild (Loop).
+   Der Nutzer lädt täglich um 12 und 18 Uhr hoch. Für Auswertung nach Analysen fragen (Ø Wiedergabezeit, % bis Ende).
 4. Vorschau prüfen: `python3 videos/NN_thema.py --stills` (Bilder ansehen, Fehler beheben).
 5. Rendern: `python3 videos/NN_thema.py` → ElevenLabs-Stimme „Brian“, ganzer Text in einem Durchgang.
 6. `videos/NN_thema.md` (Sprechertext, Fakten/Quellen, TikTok-Beschreibung) anlegen, README-Tabelle ergänzen,
