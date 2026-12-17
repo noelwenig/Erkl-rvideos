@@ -54,6 +54,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 42 | Stau, die Spur endet – wer kommt am schnellsten durch? (Wer macht's richtig? #5) | `output/42_stau.mp4` | `videos/42_stau.md` |
 | 43 | Nasenbluten – wer stoppt es richtig? (Wer macht's richtig? #6) | `output/43_nasenbluten.mp4` | `videos/43_nasenbluten.md` |
 | 44 | Dein Auto stürzt ins Wasser – was machst du? (Quiz-Format, Test) | `output/44_auto_wasser.mp4` | `videos/44_auto_wasser.md` |
+| 45 | Warum ist bei der Ampel Rot immer oben? | `output/45_ampel.mp4` | `videos/45_ampel.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
