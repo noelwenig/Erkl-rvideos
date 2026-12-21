@@ -57,6 +57,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 45 | Warum ist bei der Ampel Rot immer oben? | `output/45_ampel.mp4` | `videos/45_ampel.md` |
 | 46 | Supermarkt-Tricks – warum du immer mehr kaufst als geplant | `output/46_supermarkt.mp4` | `videos/46_supermarkt.md` |
 | 47 | Die Pizza ist rund – warum ist der Karton eckig? | `output/47_pizzakarton.mp4` | `videos/47_pizzakarton.md` |
+| 48 | Warum ist die 1 beim Handy oben – und beim Taschenrechner unten? | `output/48_tastenfeld.mp4` | `videos/48_tastenfeld.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
