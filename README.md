@@ -60,6 +60,7 @@ Andere Stimme: `EV_VOICE=kerstin`, Sprechtempo: `EV_SPEED=0.92` (kleiner = schne
 | 48 | Warum ist die 1 beim Handy oben – und beim Taschenrechner unten? | `output/48_tastenfeld.mp4` | `videos/48_tastenfeld.md` |
 | 49 | Warum haben manche Kabel so einen dicken Knubbel? | `output/49_kabelknubbel.mp4` | `videos/49_kabelknubbel.md` |
 | 50 | Warum zeigen Uhren in der Werbung immer 10:10? | `output/50_uhr_1010.mp4` | `videos/50_uhr_1010.md` |
+| 51 | Warum klingt deine Stimme auf Aufnahmen so komisch? | `output/51_stimme.mp4` | `videos/51_stimme.md` |
 
 ## Stimme
 - **ElevenLabs (Standard für TikTok):** `python3 videos/01_himmel_blau.py --elevenlabs`
